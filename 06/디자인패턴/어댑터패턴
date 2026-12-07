@@ -1,0 +1,49 @@
+## 어댑터 패턴
+interface Attack {
+    void attack();
+}
+
+class OldWeapon {
+    public void fire() {
+        System.out.println("기존 무기로 발사!");
+    }
+}
+이런 상황일때 fire와 attack이 기능은 비슷하지만 다른 메소드라서 구분하여 호출하려면 코드가 복잡해짐
+
+    // 우리가 원하는 인터페이스
+      interface Attack {
+          void attack();
+      }
+  
+    // 기존에 존재하는 클래스
+    class OldWeapon {
+        public void fire() {
+            System.out.println("기존 무기로 발사!");
+        }
+    }
+
+    // 어댑터
+    class WeaponAdapter implements Attack {
+
+    private OldWeapon oldWeapon;
+
+    public WeaponAdapter(OldWeapon oldWeapon) {
+        this.oldWeapon = oldWeapon;
+    }
+
+    @Override
+    public void attack() {
+        oldWeapon.fire();
+    }
+}
+이 어댑트덕분에 attack함수를 호출하면 fire가 나갈수 있게 됨
+
+Target	Attack
+Adapter	WeaponAdapter
+Adaptee	OldWeapon
+
+- Target: 클라이언트가 사용하고 싶어 하는 인터페이스
+- Adapter: 인터페이스를 변환해 주는 중간 객체
+- Adaptee: 기존에 존재하지만 인터페이스가 맞지 않는 객체
+- 
+- 어댑터 패턴은 기존 객체의 코드를 변경하지 않고, 새로운 시스템이 요구하는 인터페이스에 맞춰 사용할 수 있도록 중간에서 변환해 주는 설계 패턴
