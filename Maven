@@ -1,0 +1,69 @@
+Maven
+
+프로젝트의 의존성과 빌드 과정을 관리한다.
+
+javac
+
+자바 소스 코드를 바이트코드로 컴파일한다.
+
+우리 프로젝트가 정상적으로 동작하기 위해 필요로 하는 외부 라이브러리를 의존성(Dependency)이라고 생각하면 돼
+
+<dependencies>
+
+    <dependency>
+        <groupId>org.springframework</groupId>
+        <artifactId>spring-context</artifactId>
+        <version>6.2.0</version>
+    </dependency>
+
+</dependencies>
+
+
+이제 각각의 요소를 이해해 보자.
+① dependencies
+<dependencies>
+    ...
+</dependencies>
+
+
+우리 프로젝트가 사용하는 의존성들을 모아 놓는 영역이야.
+
+쉽게 말해서 필요한 라이브러리들의 목록을 작성하는 곳이지.
+② dependency
+<dependency>
+    ...
+</dependency>
+
+
+실제로 사용할 라이브러리 하나를 선언하는 요소야.
+
+여러 개의 라이브러리를 사용한다면 dependency를 여러 개 작성하면 돼.
+③ groupId
+<groupId>org.springframework</groupId>
+
+
+라이브러리를 제공하는 그룹이나 조직을 식별하는 정보야.
+④ artifactId
+<artifactId>spring-context</artifactId>
+
+
+가져오려는 라이브러리의 이름이야.
+
+여기서는 Spring의 컨텍스트 기능을 제공하는 라이브러리를 의미해.
+⑤ version
+<version>6.2.0</version>
+
+
+사용하려는 라이브러리의 버전이야.
+
+라이브러리는 버전에 따라 기능이나 동작이 달라질 수 있기 때문에 사용할 버전을 명시하는 거야.
+
+3. Maven은 이 정보를 가지고 무엇을 할까?
+우리가 위 내용을 pom.xml에 작성하면 Maven은 다음과 같이 동작해.
+1. pom.xml을 읽는다.
+2. spring-context 6.2.0이 필요하다는 것을 확인한다.
+3. Maven 저장소에서 해당 라이브러리를 찾는다.
+4. 해당 라이브러리가 필요로 하는 다른 라이브러리도 확인한다.
+5. 필요한 라이브러리들을 로컬 저장소에 다운로드한다.
+6. 프로젝트에서 해당 라이브러리를 사용할 수 있도록 관리한다.
+여기서 4번이 바로 **전이 의존성(Transitive Dependency)**이야.
